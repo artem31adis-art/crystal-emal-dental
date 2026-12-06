@@ -375,7 +375,7 @@ export function GlassToothCanvas({ reducedMotion }: { reducedMotion: boolean }) 
         const bounds = slot.getBoundingClientRect();
         if (!bounds.width || !bounds.height) return [];
         const side = slot.dataset.toothStop;
-        const horizontal = width < 900 ? (side === 'right' ? 0.6 : 0.4) : side === 'booking' ? 0.55 : 0.5;
+        const horizontal = side === 'booking' ? 0.55 : 0.5;
         const center = bounds.top + scroll + Math.min(bounds.height * 0.5, height * 0.58);
         return [{
           scroll: Math.max(1, center - focusY),
@@ -410,6 +410,7 @@ export function GlassToothCanvas({ reducedMotion }: { reducedMotion: boolean }) 
       const elapsed = lastFrame === undefined ? 1000 / 60 : Math.max(0, now - lastFrame);
       const ease = position.z === 0 || reducedMotion ? 1 : 1 - Math.exp(-elapsed / 135);
       lastFrame = now;
+      const compact = width < 900;
       const progress = clamp(scroll / maxScroll, 0, 1);
       const unit = worldHeight / height;
       const next = stops.findIndex((stop) => stop.scroll > scroll);
@@ -419,9 +420,9 @@ export function GlassToothCanvas({ reducedMotion }: { reducedMotion: boolean }) 
       const hold = Math.min(distance * 0.37, height * 0.35);
       const along = smoothstep((scroll - departure.scroll - hold) / Math.max(1, distance - hold * 2));
       const x = mix(departure.x, arrival.x, along);
-      const y = mix(departure.y, arrival.y, along);
+      const y = mix(departure.y, arrival.y, along) - (compact ? scroll * 0.12 : 0);
       const size = Math.max(1, mix(departure.size, arrival.size, along));
-      if (!scrolling && scroll > Math.min(height * 0.65, (stops[1]?.scroll ?? height) * 0.65) && !parking) {
+      if (!compact && !scrolling && stops[1] && scroll > Math.min(height * 0.65, stops[1].scroll * 0.65) && !parking) {
         parking = findParkingPosition(x, y, size / MODEL_SCALE * MODEL_BOUNDS, width, height, scroll, guards);
       }
 
@@ -443,6 +444,10 @@ export function GlassToothCanvas({ reducedMotion }: { reducedMotion: boolean }) 
         0
       );
       toothGroup.scale.setScalar(position.z);
+      // Enlarge the enamel inside the orbit so the existing clearance still fits.
+      const sideGrowth = compact ? 0 : mix(Number(departure.scroll > 0), Number(arrival.scroll > 0), along);
+      outerTooth.scale.setScalar(1.15 * (1 + sideGrowth * 0.12));
+      innerCore.scale.setScalar(1.12 * (1 + sideGrowth * 0.12));
       targetOrientation.set(
         0.16 + 0.11 * Math.sin(progress * Math.PI) - cursor.y * 0.15,
         -0.38 + progress * 4.7 + cursor.x * 0.28,
@@ -452,9 +457,11 @@ export function GlassToothCanvas({ reducedMotion }: { reducedMotion: boolean }) 
       toothGroup.rotation.set(orientation.x, orientation.y, orientation.z);
 
       const footerEntered = scroll + height - footerTop;
-      const footerFade = reducedMotion ? 1 : 1 - smoothstep(footerEntered / (height * 0.24));
-      const targetOpacity = 0.91 * footerFade;
-      opacity = Math.min(mix(opacity, targetOpacity, ease), footerFade);
+      const fade = reducedMotion ? 1 : compact
+        ? 1 - smoothstep(scroll / (height * 0.52))
+        : 1 - smoothstep(footerEntered / (height * 0.24));
+      const targetOpacity = 0.91 * fade;
+      opacity = Math.min(mix(opacity, targetOpacity, ease), fade);
       container!.style.opacity = String(opacity);
       if (opacity > 0.002) renderer.render(scene, camera);
 

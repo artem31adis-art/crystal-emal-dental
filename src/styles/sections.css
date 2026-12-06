@@ -510,18 +510,13 @@
   display: none;
 }
 
-.app-shell:has(.tooth-stage--rendered)
-  :is(.approach__grid, .services__grid, .cases__top, .cases__showcase, .doctors) {
-  display: grid;
-  gap: clamp(24px, 3.5vw, 56px);
-}
-
-.app-shell:has(.tooth-stage--rendered) .tooth-stop {
-  display: block;
-  min-height: clamp(238px, 64vw, 340px);
-}
-
 @media (min-width: 900px) {
+  .app-shell:has(.tooth-stage--rendered)
+    :is(.approach__grid, .services__grid, .cases__top, .cases__showcase, .doctors) {
+    display: grid;
+    gap: clamp(24px, 3.5vw, 56px);
+  }
+
   .app-shell:has(.tooth-stage--rendered) .approach__grid {
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   }
@@ -535,14 +530,9 @@
   }
 
   .app-shell:has(.tooth-stage--rendered) .tooth-stop {
+    display: block;
     align-self: stretch;
     min-height: 360px;
-  }
-}
-
-@media (max-width: 899px) {
-  .app-shell:has(.tooth-stage--rendered) .doctors__stage {
-    grid-row: 1;
   }
 }
 
@@ -2016,5 +2006,33 @@
 @media (min-width: 900px) and (max-width: 1160px) {
   .app-shell:has(.tooth-stage--rendered) .doctors__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .app-shell {
+    --section-py: 24px;
+  }
+
+  .tooth-stage {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+  }
+
+  .hero {
+    padding-bottom: 16px;
+  }
+
+  :is(.trust-strip, .cases__showcase, .doctors) {
+    margin-top: 24px;
+  }
+
+  .booking__grid {
+    gap: 20px;
+  }
+
+  .site-footer {
+    padding-top: 28px;
   }
 }
