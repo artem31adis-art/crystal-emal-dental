@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="185" x2="263" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#33434f"/><stop offset=".37" stop-color="#a8bac7"/><stop offset="1" stop-color="#435563"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" x2="1" y2="1">
+      <stop stop-color="#f8faf8"/><stop offset="1" stop-color="#acbcc5"/>
+    </linearGradient>
+  </defs>
+  <path d="m49 271 193-70 190 44-194 78zm48-17 193 48m-145-66 190 48m-142-65 189 47m-285 17 194-71m-144 84 193-72m-144 86 192-74" stroke="#718aa0" stroke-opacity=".48"/>
+  <path d="M92 235c0 25 65 47 142 47s143-22 143-47v17c0 26-66 48-143 48S92 278 92 252Z" fill="#435663" stroke="#748996"/>
+  <ellipse cx="234" cy="235" rx="143" ry="47" fill="#566a78" stroke="#899eaa"/>
+  <path d="M105 218v16c0 24 58 43 129 43s129-19 129-43v-16Z" fill="#9bafb9"/>
+  <ellipse cx="234" cy="218" rx="129" ry="43" fill="url(#ceramic)" stroke="#d3dee3"/>
+  <path d="M154 218c0-14 24-21 52-21 31 0 56 10 54 22s-19 20-54 21c-30 0-52-8-52-22Z" fill="#506471"/>
+  <path d="M148 218c0-16 26-25 58-25 34 0 62 12 60 26-2 17-21 25-60 25-32 0-58-9-58-26Zm-7 0c0-18 29-29 65-29 38 0 68 13 67 31-2 18-25 28-67 28-37 0-65-11-65-30Z" stroke="#417dab" stroke-width="1.25"/>
+  <path d="M184 49q22-11 45 0v73l-9 13h-27l-9-13Z" fill="url(#metal)" stroke="#8ba1af"/>
+  <path d="m197 134 3 21h14l4-21M203 156l-1 48 5 8 5-8-1-48" fill="url(#metal)" stroke="#8098a8"/>
+  <path d="m202 194 10-7m-10 2 10-8m-10 2 9-7" stroke="#c3d5df"/>
+  <path d="M292 118c9-13 22-10 32-19 13 7 28-1 42 13 14 15 3 32-3 44-8 8-11 20-16 28-11 12-36 11-49 1-8-9-9-20-15-30-6-12-5-26 9-37Z" fill="url(#ceramic)" stroke="#91a8b7" stroke-width="1.5"/>
+  <path d="M295 122q15-9 29 5 11-13 29-10m-29 10-5 15 21 9m-21-9-20 1m53-18 9 10" stroke="#7993a2" stroke-opacity=".66" stroke-linecap="round"/>
+  <path d="m302 189-35 22m-44-13 30-22 38-2" stroke="#6590ae" stroke-dasharray="4 5"/>
+</svg>
